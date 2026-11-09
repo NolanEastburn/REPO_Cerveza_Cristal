@@ -140,12 +140,24 @@ namespace Cerveza_Cristal
             }
 
 
-            foreach (GameObject m in UnityEngine.Object.FindObjectsOfType<GameObject>(includeInactive: false))
+            foreach (GameObject m in UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (regex.IsMatch(m.name))
                 {
                     result.Add(m);
                 }
+            }
+
+            return result;
+        }
+
+        public static List<GameObject> GetLevelGameObjectsByName(List<string> modulesNames)
+        {
+            List<GameObject> result = [];
+
+            foreach (string name in modulesNames)
+            {
+                result.AddRange(GetLevelGameObjectsByName(name));
             }
 
             return result;

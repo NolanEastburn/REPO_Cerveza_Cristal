@@ -191,7 +191,8 @@ public sealed class ModPatches
                     // Iterate through all the bottles and process them.
                     foreach (GameObject bottle in bottles)
                     {
-                        List<GameObject> fridges = Utils.GetLevelGameObjectsByName("Fridge");
+                        List<string> fridgeNames = ["Kitchen Fridge", "Museum Cafe Bar Fridge"];
+                        List<GameObject> fridges = Utils.GetLevelGameObjectsByName(fridgeNames);
 
                         if (fridges.Count > 0)
                         {
@@ -301,7 +302,7 @@ public sealed class ModPatches
                                             v.gameObject.GetComponent<Rigidbody>().WakeUp();
                                             bottle.GetComponent<Rigidbody>().WakeUp();
 
-                                            ModEntry.Instance.Logger.LogInfo(string.Format("Swapped the bottle with a {0}", v.name));
+                                            ModEntry.Instance.Logger.LogInfo(string.Format("Swapped the bottle with a {0}", v.gameObject.name));
 
                                             break;
                                         }

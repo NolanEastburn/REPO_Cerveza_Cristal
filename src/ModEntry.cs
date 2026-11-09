@@ -99,7 +99,7 @@ public class ModEntry : BaseUnityPlugin
                 Utils.SetLogger(Logger);
 
                 ModPatches.Instance.Logger = Logger;
-                ModPatches.Instance.SelectedLevel = LevelTypes.ARCTIC;
+                //ModPatches.Instance.SelectedLevel = LevelTypes.ARCTIC;
                 ModPatches.Instance.ApplyPatches();
 
                 foreach (IModRegistry registry in ModRegistries)
