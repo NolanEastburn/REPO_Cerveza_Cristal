@@ -104,10 +104,17 @@ public class ValuableAddition : ModAddition
 
             root.AddComponent(typeof(DefaultBehaviour));
 
-            // Get the "Object" GameObject (first child of the root)
-            GameObject obj = root.transform.GetChild(0).gameObject;
 
-            if (obj.GetComponentsInChildren<Collider>().Length == 0)
+
+            // Search the GameObject hierarchy to find all colliders and add the corresponding PhysGrabObject components.
+            HashSet<GameObject> gosWithColliders = [];
+            foreach (Collider c in root.GetComponentsInChildren<Collider>(includeInactive: true))
+            {
+                _logger.LogInfo($"Found unique collider named {c.gameObject.name}");
+                gosWithColliders.Add(c.gameObject);
+            }
+
+            if (gosWithColliders.Count == 0)
             {
                 _logger.LogWarning(Name + " does not have a collider! Adding a BoxCollider!");
                 GameObject boxColliderGo = new GameObject("Valuable Collider");
@@ -116,15 +123,9 @@ public class ValuableAddition : ModAddition
                 boxColliderGo.AddComponent(typeof(PhysGrabObjectCollider));
                 boxColliderGo.layer = Utils.VALUABLE_LAYER_MASK;
             }
-
-            // Add the PhysGrabObjectColliders to each Valuable Collider GameObject.
-            for (int i = 0; i < obj.transform.childCount; ++i)
+            else
             {
-                GameObject colliderGo = obj.transform.GetChild(i).gameObject;
-
-                // Skip if contains no colliders. Only process a single collider as each GameObject should have a single collider per the observed
-                // REPO Valuable hierarchy.
-                if (colliderGo.GetComponent<Collider>())
+                foreach (GameObject colliderGo in gosWithColliders)
                 {
                     // 4 supported colliders, Box, Sphere, Mesh, and Capsule
                     if (colliderGo.GetComponent<BoxCollider>())
@@ -135,13 +136,14 @@ public class ValuableAddition : ModAddition
                     {
                         colliderGo.AddComponent(typeof(PhysGrabObjectSphereCollider));
                     }
-                    else if (colliderGo.GetComponent<PhysGrabObjectMeshCollider>())
+                    else if (colliderGo.GetComponent<MeshCollider>())
                     {
                         colliderGo.AddComponent(typeof(PhysGrabObjectMeshCollider));
                     }
-                    else if (colliderGo.GetComponent<PhysGrabObjectCapsuleCollider>())
+                    else if (colliderGo.GetComponent<CapsuleCollider>())
                     {
                         colliderGo.AddComponent(typeof(PhysGrabObjectCapsuleCollider));
+                        _logger.LogInfo(string.Format("Added a PhysGrabObjectCapsuleCollider to GameObject {0}", colliderGo.name));
                     }
 
                     // Always add the PhysGrabObjectCollider
@@ -182,7 +184,10 @@ public class ValuableAddition : ModAddition
             // Put the game object on the PhysGrabObject layer.
             // Many raycasts will not happen if the layer is not correct.
             root.layer = Utils.VALUABLE_LAYER_MASK;
-            obj.layer = Utils.VALUABLE_LAYER_MASK;
+            foreach (GameObject g in gosWithColliders)
+            {
+                g.layer = Utils.VALUABLE_LAYER_MASK;
+            }
 
             if (_additionalComponents != null)
             {

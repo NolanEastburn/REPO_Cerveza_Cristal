@@ -1,21 +1,23 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.3.17f1
-CRC: 2832860090
+CRC: 4140668680
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 95ada761a2ffe17e14821f2b0f8ae864
+    Hash: 042d6205744df2fb4c11d552b9d47009
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 8e793e0a276df500bd2b6edfde78b565
+    Hash: 6bc83a741c4abe684f484e7b0db6d361
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 47d0fa18a2159d5e7bb9b313c54e393f
+    Hash: 4e1217570591c52819755520d0265eae
 HashAppended: 0
 ClassTypes:
 - Class: 1
   Script: {instanceID: 0}
 - Class: 4
+  Script: {instanceID: 0}
+- Class: 20
   Script: {instanceID: 0}
 - Class: 21
   Script: {instanceID: 0}
@@ -29,9 +31,18 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 48
   Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 82
+  Script: {instanceID: 0}
+- Class: 83
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
 - Class: 136
   Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers: []
 Assets:
 - Assets/bottle_prefab.prefab
+- Assets/TestCone.fbx
 Dependencies: []
