@@ -2,9 +2,6 @@ namespace Cerveza_Cristal;
 
 public static class ModValuables
 {
-    public static readonly ValuableAddition TEST_VALUABLE =
-     new ValuableAddition(assetName: "Cone", name: "Test Valuable", logger: ModEntry.Instance.Logger, valuableData: new ValuableAddition.Data());
-
     public static readonly ValuableAddition BOTTLE =
     new ValuableAddition(assetName: "bottle_prefab", name: "Cerveza Cristal Bottle", logger: ModEntry.Instance.Logger, valuableData: new ValuableAddition.Data
     (
