@@ -3,19 +3,32 @@ FROM ubuntu:latest
 ARG GROUP_USER=nooterdooter
 ARG GUI_UID=1000
 ARG HOME_DIR=/home/${GROUP_USER}
-ARG APPS="expect curl wget git nano"
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update
+
+# Timezone Setup
+ARG TZ=America/Chicago
+RUN apt-get -y install tzdata
+
+# Locale setup
+RUN apt-get -y install locales
+
+ENV LANG en_US.UTF-8
+
+RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && \
+    dpkg-reconfigure locales && \
+    update-locale
+
+ARG APPS="expect curl wget git nano software-properties-common"
 
 RUN apt-get update && apt-get upgrade -y
 RUN apt-get install ${APPS} -y
 
-RUN <<DOTNET_INSTALL 
-wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-dpkg -i packages-microsoft-prod.deb
-rm packages-microsoft-prod.deb
-apt-get update
-apt-get install dotnet-sdk-8.0 -y
-apt-get install dotnet-sdk-9.0 -y
-DOTNET_INSTALL
+# .NET Install
+RUN add-apt-repository ppa:dotnet/backports -y
+RUN apt-get update
+RUN apt-get install dotnet-sdk-11.0 -y
 
 ENV PATH="${HOME_DIR}/.dotnet/tools:${PATH}"
 
@@ -26,11 +39,11 @@ COPY startup.sh ${HOME_DIR}/startup.sh
 COPY repo_install.steam_script ${HOME_DIR}/repo_install.steam_script
 RUN chmod a+x ${HOME_DIR}/steamcmd_install.sh ${HOME_DIR}/steamcmd_install.exp ${HOME_DIR}/startup.sh
 
-RUN <<STEAM_CMD_INSTALL
-    dpkg --add-architecture i386
-    apt-get update
-    expect ${HOME_DIR}/steamcmd_install.exp
-STEAM_CMD_INSTALL
+# steamcmd install
+RUN add-apt-repository -y multiverse
+RUN dpkg --add-architecture i386
+RUN apt-get update
+RUN DEBIAN_FRONTEND=Readline expect ${HOME_DIR}/steamcmd_install.exp
 
 ENV PATH="/usr/games:${PATH}"
 
