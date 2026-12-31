@@ -97,7 +97,6 @@ public class ValuableAddition : ModAddition
             root.AddComponent(typeof(PhysGrabObject));
             root.AddComponent(typeof(RoomVolumeCheck));
             root.AddComponent(typeof(Rigidbody));
-            root.AddComponent(typeof(PhysGrabObjectImpactDetector));
 
             PhotonView pv = root.AddComponent(typeof(PhotonView)) as PhotonView;
             pv.observableSearch = PhotonView.ObservableSearch.AutoFindAll;
@@ -178,6 +177,8 @@ public class ValuableAddition : ModAddition
             v.physAttributePreset.mass = ValuableData.Mass;
             v.volumeType = ValuableData.ValuableVolumeType;
 
+            v.particleColors = ValuableData.ParticleGradient;
+
             root.tag = "Phys Grab Object";
             root.name = Name;
 
@@ -196,6 +197,9 @@ public class ValuableAddition : ModAddition
                     root.AddComponent(c);
                 }
             }
+
+            // Add impact detector last as it depends on a lot of other components being present.
+            root.AddComponent(typeof(PhysGrabObjectImpactDetector));
 
             return root;
         }
